@@ -11,6 +11,12 @@ extends RefCounted
 ## public methods
 static func enter_state(obj_caller: Node) -> void:
 	Scripts.DATA_MANAGER.set_data_value(obj_caller, Scripts.OBJDATA.OBJ_STATE, Scripts.STATE_LIST.IDLE)
+	var position: Vector2 = Scripts.DATA_MANAGER.get_data_value(obj_caller, Scripts.OBJDATA.OBJ_NEW_PATH_GOAL)
+	var layer = Scripts.DATABASE.DATABASE_UNITS[Scripts.PREFAB_LIST.UNIT_WOKER][Scripts.OBJDATA.TILEMAPLAYERS]
+	var mouse_cell: Vector2i = Scripts.TILE_MANAGER.get_tile_location(layer, position)
+	layer.register_object(mouse_cell, obj_caller)
+	# var tile_positions = Scripts.DATABASE.DATABASE_UNITS[Scripts.PREFAB_LIST.UNIT_WOKER][Scripts.OBJDATA.TILE_POSIITONS]
+	# Scripts.DATA_MANAGER.set_data_value(obj_caller, tile_positions, mouse_cell)
 	# print(Scripts.DATA_MANAGER.get_data_value(obj_caller, Scripts.OBJDATA.OBJ_STATE))
 		
 static func execute_state(obj_caller: Node, delta: float) -> void:
@@ -32,7 +38,8 @@ static func execute_signal(obj_caller: Node, signal_int: int) -> void:
 			if new_path_goal != Vector2.ZERO:
 				Scripts.ACTIONS[Scripts.ACTION_IDS.ACTION_MOVE].path_new(obj_caller, new_path_goal)
 				Scripts.STATE_MANAGER.change_state(obj_caller, Scripts.STATE_LIST.MOVE)
-				Scripts.DATA_MANAGER.set_data_value(obj_caller, Scripts.OBJDATA.OBJ_NEW_PATH_GOAL, Vector2.ZERO)
+				Scripts.DATA_MANAGER.set_data_value(obj_caller, Scripts.OBJDATA.OBJ_NEW_PATH_GOAL, new_path_goal)
+				
 				
 		[Scripts.STATE_LIST.IDLE,  Scripts.STATE_SIGNALS.RESOURCE_IS_EMPTY]:
 			if Scripts.RTS_WORLD.obj_is_rts_type(obj_caller, Scripts.OBJDATA.RTS_RESOURCE):
