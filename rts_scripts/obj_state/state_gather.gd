@@ -41,7 +41,11 @@ static func execute_signal(obj_caller: Node, signal_int: int) -> void:
 			Scripts.STATE_MANAGER.change_state(obj_caller, Scripts.STATE_LIST.IDLE)
 				
 		[Scripts.STATE_LIST.GATHER,  Scripts.STATE_SIGNALS.REQUEST_TO_MOVE]:
-			Scripts.STATE_MANAGER.change_state(obj_caller, Scripts.STATE_LIST.IDLE)
+			var new_path_goal: Vector2 = Scripts.DATA_MANAGER.get_data_value(obj_caller, Scripts.OBJDATA.OBJ_NEW_PATH_GOAL)
+			Scripts.STATE_MANAGER.change_state(obj_caller, Scripts.STATE_LIST.MOVE)
+			Scripts.ACTIONS[Scripts.ACTION_IDS.ACTION_MOVE].path_new(obj_caller, new_path_goal)
+			Scripts.STATE_MANAGER.change_state(obj_caller, Scripts.STATE_LIST.MOVE)
+			Scripts.DATA_MANAGER.set_data_value(obj_caller, Scripts.OBJDATA.OBJ_NEW_PATH_GOAL, new_path_goal)
 			# Scripts.STATE_SHARED_FUNCTIONS.request_new_movement(obj_caller)
 		
 			
