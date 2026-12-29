@@ -41,7 +41,8 @@ static func execute_signal(obj_caller: Node, signal_int: int) -> void:
 			Scripts.STATE_MANAGER.change_state(obj_caller, Scripts.STATE_LIST.IDLE)
 				
 		[Scripts.STATE_LIST.GATHER,  Scripts.STATE_SIGNALS.REQUEST_TO_MOVE]:
-			Scripts.STATE_SHARED_FUNCTIONS.request_new_movement(obj_caller)
+			Scripts.STATE_MANAGER.change_state(obj_caller, Scripts.STATE_LIST.IDLE)
+			# Scripts.STATE_SHARED_FUNCTIONS.request_new_movement(obj_caller)
 		
 			
 static func gather(obj_caller: Node) -> void:

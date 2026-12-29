@@ -31,11 +31,10 @@ func _process(delta: float) -> void:
 ## public methods	
 func get_neighboors(cell_position: Vector2i) -> Array:
 	var radius = 1
-	# Check the 9 neighboring tiles
+	# Check the 9 neighboring tiles1
 	var neighbors: Array[Vector2i] = [cell_position]
 	for dx in range(-radius,radius+1):
 		for dy in range(-radius, radius+1):
-
 			if dx == 0 and dy == 0:
 				continue
 			var neighbor = cell_position + Vector2i(dx, dy)
@@ -46,7 +45,6 @@ func update_object_selector() -> void:
 	if get_tree().get_nodes_in_group("selected-units").size() > 0:
 		var mouse_position: Vector2 = obj_rts_camera.get_global_mouse_position()
 		#var mouse_cell: Vector2i = obj_tree_map_layer.get_tile_location(mouse_position)
-#
 		## Only update when the tile changes
 		#if mouse_cell != current_hovered_tile:
 			#current_hovered_tile = mouse_cell

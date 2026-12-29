@@ -31,6 +31,7 @@ static func execute_state(obj_caller: Node, delta: float) -> void:
 					return # Exit function 
 					
 		Scripts.STATE_MANAGER.change_state(obj_caller, Scripts.STATE_LIST.IDLE)
+		
 	
 static func exit_state(obj_caller: Node) -> void:
 	pass
