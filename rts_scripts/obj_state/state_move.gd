@@ -12,8 +12,8 @@ const __ACT_NAMES = preload("res://rts_scripts/obj_actions/constants.gd").ACTION
 ## built-in overide methods
 ## public methods
 static func enter_state(obj_caller: Node) -> void:
-	Scripts.DATA_MANAGER.set_data_value(
-		obj_caller, Scripts.OBJDATA.OBJ_STATE, Scripts.STATE_LIST.MOVE)
+	Scripts.DATA_MANAGER.set_data_value(obj_caller, Scripts.OBJDATA.OBJ_STATE, Scripts.STATE_LIST.MOVE)
+	obj_caller.move()
 		
 static func execute_state(obj_caller: Node, delta: float) -> void:
 	if (Scripts.DATA_MANAGER.get_data_value(

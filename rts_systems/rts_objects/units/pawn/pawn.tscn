@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cer8bpvitfsye" path="res://rts_systems/rts_objects/units/pawn/Pawn_Blue.png" id="1_dvocd"]
 [ext_resource type="Script" uid="uid://cn6ymousuv13f" path="res://rts_systems/rts_objects/units/pawn/pawn.gd" id="1_oflss"]
+[ext_resource type="Texture2D" uid="uid://ti8rpav2716p" path="res://asset/Factions/Knights/Troops/Pawn/Blue/Pawn_Blue.png" id="3_oflss"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qy2gh"]
 atlas = ExtResource("1_dvocd")
@@ -31,13 +32,37 @@ region = Rect2(768, 0, 192, 192)
 atlas = ExtResource("1_dvocd")
 region = Rect2(960, 0, 192, 192)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_qg3ga"]
+atlas = ExtResource("3_oflss")
+region = Rect2(0, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jiahl"]
+atlas = ExtResource("3_oflss")
+region = Rect2(192, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lckq"]
+atlas = ExtResource("3_oflss")
+region = Rect2(384, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gihxr"]
+atlas = ExtResource("3_oflss")
+region = Rect2(576, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8coe0"]
+atlas = ExtResource("3_oflss")
+region = Rect2(768, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o27uf"]
+atlas = ExtResource("3_oflss")
+region = Rect2(960, 192, 192, 192)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_bdoit"]
 animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qy2gh")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }, {
@@ -60,18 +85,319 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2d7ai")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qg3ga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jiahl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1lckq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gihxr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8coe0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o27uf")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
 }]
+
+[sub_resource type="Animation" id="Animation_el56v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_0305q"]
+resource_name = "idle_left"
+length = 1.1333333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.0418142),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+
+[sub_resource type="Animation" id="Animation_jolty"]
+resource_name = "idle_right"
+length = 1.1333333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.0427762),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, false]
+}
+
+[sub_resource type="Animation" id="Animation_qg3ga"]
+resource_name = "walk_left"
+length = 1.1666666
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walk"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.0408523),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+
+[sub_resource type="Animation" id="Animation_oflss"]
+resource_name = "walk_right"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walk"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.0418142),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_86qcw"]
+_data = {
+&"RESET": SubResource("Animation_el56v"),
+&"idle_left": SubResource("Animation_0305q"),
+&"idle_right": SubResource("Animation_jolty"),
+&"walk_left": SubResource("Animation_qg3ga"),
+&"walk_right": SubResource("Animation_oflss")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_oflss"]
+animation = &"idle_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qg3ga"]
+animation = &"idle_right"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_jiahl"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_oflss")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"idle_left"
+blend_point_1/node = SubResource("AnimationNodeAnimation_qg3ga")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"idle_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1lckq"]
+animation = &"walk_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gihxr"]
+animation = &"walk_right"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_8coe0"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_1lckq")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"walk_left"
+blend_point_1/node = SubResource("AnimationNodeAnimation_gihxr")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"walk_right"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_oflss"]
+reset = false
+advance_mode = 2
+advance_condition = &"walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qg3ga"]
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jiahl"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_qg3ga"]
+states/End/position = Vector2(685, 100)
+states/Start/position = Vector2(231, 100)
+states/idle/node = SubResource("AnimationNodeBlendSpace1D_jiahl")
+states/idle/position = Vector2(383, 100)
+states/move/node = SubResource("AnimationNodeBlendSpace1D_8coe0")
+states/move/position = Vector2(542, 100)
+transitions = ["idle", "move", SubResource("AnimationNodeStateMachineTransition_oflss"), "move", "idle", SubResource("AnimationNodeStateMachineTransition_qg3ga"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_jiahl")]
 
 [node name="pawn" type="CharacterBody2D" unique_id=1690223430]
 y_sort_enabled = true
 script = ExtResource("1_oflss")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=735907147]
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1235245197]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_bdoit")
 animation = &"idle"
-frame = 1
-frame_progress = 0.53669435
+flip_h = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=96277954]
+root_node = NodePath("../AnimatedSprite2D")
+libraries/ = SubResource("AnimationLibrary_86qcw")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=2111674557]
+root_node = NodePath("../AnimatedSprite2D")
+tree_root = SubResource("AnimationNodeStateMachine_qg3ga")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/idle = false
+parameters/conditions/walk = false
+parameters/idle/blend_position = 0.0
+parameters/idle/observer = null
+parameters/move/blend_position = 0.012111664
+parameters/move/observer = null

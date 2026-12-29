@@ -10,14 +10,7 @@ extends RefCounted
 ## built-in overide methods
 ## public methods
 static func enter_state(obj_caller: Node) -> void:
-	Scripts.DATA_MANAGER.set_data_value(obj_caller, Scripts.OBJDATA.OBJ_STATE, Scripts.STATE_LIST.IDLE)
-	var position: Vector2 = Scripts.DATA_MANAGER.get_data_value(obj_caller, Scripts.OBJDATA.OBJ_NEW_PATH_GOAL)
-	var layer = Scripts.DATABASE.DATABASE_UNITS[Scripts.PREFAB_LIST.UNIT_WOKER][Scripts.OBJDATA.TILEMAPLAYERS]
-	var mouse_cell: Vector2i = Scripts.TILE_MANAGER.get_tile_location(layer, position)
-	layer.register_object(mouse_cell, obj_caller)
-	# var tile_positions = Scripts.DATABASE.DATABASE_UNITS[Scripts.PREFAB_LIST.UNIT_WOKER][Scripts.OBJDATA.TILE_POSIITONS]
-	# Scripts.DATA_MANAGER.set_data_value(obj_caller, tile_positions, mouse_cell)
-	# print(Scripts.DATA_MANAGER.get_data_value(obj_caller, Scripts.OBJDATA.OBJ_STATE))
+	obj_caller.idle()
 		
 static func execute_state(obj_caller: Node, delta: float) -> void:
 	pass

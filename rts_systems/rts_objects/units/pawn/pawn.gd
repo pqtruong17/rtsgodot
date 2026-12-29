@@ -1,6 +1,8 @@
 extends CharacterBody2D
 # meta default
 
+@onready var anim_tree: AnimationTree = $AnimationTree
+@onready var state_machine: AnimationNodeStateMachinePlayback = anim_tree["parameters/playback"]
 ## enums
 ## const
 # Aliases
@@ -17,6 +19,20 @@ func _ready() -> void:
 	
 func _physics_process(delta) -> void:
 	Scripts.STATE_MANAGER.execute_state(self, delta)
+
+func idle():
+	Scripts.DATA_MANAGER.set_data_value(self, Scripts.OBJDATA.OBJ_STATE, Scripts.STATE_LIST.IDLE)
+	var iposition: Vector2 = Scripts.DATA_MANAGER.get_data_value(self, Scripts.OBJDATA.OBJ_NEW_PATH_GOAL)
+	var layer = Scripts.DATABASE.DATABASE_UNITS[Scripts.PREFAB_LIST.UNIT_WOKER][Scripts.OBJDATA.TILEMAPLAYERS]
+	var mouse_cell: Vector2i = Scripts.TILE_MANAGER.get_tile_location(layer, iposition)
+	layer.register_object(mouse_cell, self)
+	anim_tree["parameters/playback"].travel("idle")
+	
+func move():
+	var mposition: Vector2 = Scripts.DATA_MANAGER.get_data_value(self, Scripts.OBJDATA.OBJ_NEW_PATH_GOAL)
+	anim_tree["parameters/move/blend_position"] = (mposition - position).x
+	anim_tree["parameters/idle/blend_position"] = (mposition - position).x
+	anim_tree["parameters/playback"].travel("move")
 	
 ## private methods
 func _start_up() -> void:

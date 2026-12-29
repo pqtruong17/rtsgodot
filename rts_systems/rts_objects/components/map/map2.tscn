@@ -156,7 +156,7 @@ script = ExtResource("5_pxnno")
 position = Vector2(680, 446)
 
 [node name="pawn2" parent="." unique_id=1431007143 instance=ExtResource("6_pxnno")]
-position = Vector2(626, 452)
+position = Vector2(543, 285)
 
 [node name="pawn3" parent="." unique_id=986865719 instance=ExtResource("6_pxnno")]
-position = Vector2(658, 405)
+position = Vector2(680, 185)
