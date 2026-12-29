@@ -91,9 +91,9 @@ func update_selection_dragbox() -> void:
 			# Single Selection Method
 			update_player_selection([])
 			var mouse_position: Vector2 = obj_rts_camera.get_global_mouse_position()
-			var access_key = Scripts.PREFAB_LIST.UNIT_WOKER
-			var access_position = Scripts.OBJDATA.TILEMAPLAYERS
-			var layer = Scripts.DATABASE.DATABASE_UNITS[Scripts.PREFAB_LIST.UNIT_WOKER][Scripts.OBJDATA.TILEMAPLAYERS]
+			var objtype = Scripts.PREFAB_LIST.UNIT_WOKER
+			var layertype = Scripts.OBJDATA.TILEMAPLAYERS
+			var layer = Scripts.DATABASE.DATABASE_UNITS[objtype][layertype]
 			var mouse_cell: Vector2i = Scripts.TILE_MANAGER.get_tile_location(layer, mouse_position)
 			var scan_cell = obj_map_manager.get_neighboors(mouse_cell)
 			var coordinates = Scripts.DATABASE.DATABASE_UNITS[ Scripts.PREFAB_LIST.UNIT_WOKER][Scripts.OBJDATA.TILE_POSIITONS]
@@ -124,6 +124,8 @@ func return_object_that_intersect_mouse(mouse_position: Vector2) -> Dictionary:
 	var layer = Scripts.DATABASE.DATABASE_RESOURCES[Scripts.PREFAB_LIST.RESOURCE_TREE][Scripts.OBJDATA.TILEMAPLAYERS]
 	var coordinates =  Scripts.DATABASE.DATABASE_RESOURCES[Scripts.PREFAB_LIST.RESOURCE_TREE][Scripts.OBJDATA.TILE_POSIITONS]
 	var mouse_cell: Vector2i = Scripts.TILE_MANAGER.get_tile_location(layer, mouse_position)
+	
+	# Setup new tree
 	const TREE_SCENE = preload("res://rts_systems/rts_objects/resources/tree.tscn")
 	var tree = TREE_SCENE.instantiate()
 	Scripts.DATA_MANAGER.set_data_value(tree, Scripts.OBJDATA.RTS_OBJ_TYPE, Scripts.PREFAB_LIST.RESOURCE_TREE)
@@ -132,10 +134,16 @@ func return_object_that_intersect_mouse(mouse_position: Vector2) -> Dictionary:
 	Scripts.DATA_MANAGER.set_data_value(tree, Scripts.OBJDATA.RESOUCE_AMOUNT, amount)
 	Scripts.DATA_MANAGER.set_data_value(tree, Scripts.OBJDATA.TILE_POSIITONS, mouse_cell)
 	Scripts.DATA_MANAGER.set_data_value(tree, Scripts.OBJDATA.OBJ_STATE, Scripts.STATE_LIST.IDLE)
-	if coordinates.has(mouse_cell):
+	
+	# Conditions
+	if coordinates.has(mouse_cell) and coordinates[mouse_cell].size() == 0:
 		coordinates[mouse_cell].clear()
 		layer.register_object(mouse_cell, tree)
 		return {tree: mouse_cell}
+
+	if coordinates.has(mouse_cell) and coordinates[mouse_cell].size() != 0:
+		return {coordinates[mouse_cell][0]: mouse_cell}
+		
 	tree.free()
 	return {}
 	
