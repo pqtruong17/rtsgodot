@@ -15,7 +15,7 @@ var _is_dragging: bool = false
 ## onready vars
 @onready var obj_rts_camera: SCRIPT_RTS_CAMERA = $"../RtsCamera"
 @onready var obj_selection_manager: SCRIPT_SELECTION_MANAGER = $SelectionManager
-@onready var obj_map_manager: SCRIPT_MAP_MANAGER = $"../NavigationRegion2D/Map2"
+# @onready var obj_map_manager: SCRIPT_MAP_MANAGER = $"../NavigationRegion2D/Map2"
 ## built-in overide methods
 
 
@@ -91,11 +91,9 @@ func update_selection_dragbox() -> void:
 			# Single Selection Method
 			update_player_selection([])
 			var mouse_position: Vector2 = obj_rts_camera.get_global_mouse_position()
-			var objtype = Scripts.PREFAB_LIST.UNIT_WOKER
-			var layertype = Scripts.OBJDATA.TILEMAPLAYERS
-			var layer = Scripts.DATABASE.DATABASE_UNITS[objtype][layertype]
+			var layer = Scripts.DATABASE.DATABASE_UNITS[Scripts.PREFAB_LIST.UNIT_WOKER][Scripts.OBJDATA.TILEMAPLAYERS]
 			var mouse_cell: Vector2i = Scripts.TILE_MANAGER.get_tile_location(layer, mouse_position)
-			var scan_cell = obj_map_manager.get_neighboors(mouse_cell)
+			var scan_cell = Scripts.TILE_MANAGER.get_neighboors(mouse_cell, 1)
 			var coordinates = Scripts.DATABASE.DATABASE_UNITS[ Scripts.PREFAB_LIST.UNIT_WOKER][Scripts.OBJDATA.TILE_POSIITONS]
 			for cell in scan_cell:
 				if coordinates.has(cell):
@@ -114,37 +112,30 @@ func update_selection_dragbox() -> void:
 				# found Resource obj
 				for unit: CharacterBody2D in _player_selection:
 					Scripts.RTS_WORLD.new_path(unit, mouse_position)
-					var coordinates =  Scripts.DATABASE.DATABASE_RESOURCES[Scripts.PREFAB_LIST.RESOURCE_TREE][Scripts.OBJDATA.TILE_POSIITONS]
 					Scripts.DATA_MANAGER.set_data_value(unit, Scripts.OBJDATA.OBJ_TARGET, resource_found.keys()[0])
+					pass
 			else:
 				# Move Units to Mouse Position
 				move_units_to_mouse()
-				
-func return_object_that_intersect_mouse(mouse_position: Vector2) -> Dictionary:
+	
+func return_object_that_intersect_mouse(mouse_position: Vector2):
+	# Get coordinates of all initialize trees
 	var layer = Scripts.DATABASE.DATABASE_RESOURCES[Scripts.PREFAB_LIST.RESOURCE_TREE][Scripts.OBJDATA.TILEMAPLAYERS]
+	# Get coordinates of all initialize trees
 	var coordinates =  Scripts.DATABASE.DATABASE_RESOURCES[Scripts.PREFAB_LIST.RESOURCE_TREE][Scripts.OBJDATA.TILE_POSIITONS]
+	# Corresponds all coordinates as the tree tilemap tiles
 	var mouse_cell: Vector2i = Scripts.TILE_MANAGER.get_tile_location(layer, mouse_position)
 	
-	# Setup new tree
-	const TREE_SCENE = preload("res://rts_systems/rts_objects/resources/tree.tscn")
-	var tree = TREE_SCENE.instantiate()
-	Scripts.DATA_MANAGER.set_data_value(tree, Scripts.OBJDATA.RTS_OBJ_TYPE, Scripts.PREFAB_LIST.RESOURCE_TREE)
-	# Scripts.OBJDATA.RESOUCE_AMOUNT
-	var amount = Scripts.DATABASE.DATABASE_RESOURCES[Scripts.PREFAB_LIST.RESOURCE_TREE][Scripts.OBJDATA.RESOUCE_AMOUNT]
-	Scripts.DATA_MANAGER.set_data_value(tree, Scripts.OBJDATA.RESOUCE_AMOUNT, amount)
-	Scripts.DATA_MANAGER.set_data_value(tree, Scripts.OBJDATA.TILE_POSIITONS, mouse_cell)
-	Scripts.DATA_MANAGER.set_data_value(tree, Scripts.OBJDATA.OBJ_STATE, Scripts.STATE_LIST.IDLE)
-	
-	# Conditions
+	# Setup a new tree
+	var tree = Scripts.TILE_MANAGER.create_tree(mouse_position)
+
+	# No trees close by
 	if coordinates.has(mouse_cell) and coordinates[mouse_cell].size() == 0:
 		coordinates[mouse_cell].clear()
 		layer.register_object(mouse_cell, tree)
 		return {tree: mouse_cell}
-
-	if coordinates.has(mouse_cell) and coordinates[mouse_cell].size() != 0:
-		return {coordinates[mouse_cell][0]: mouse_cell}
-		
-	tree.free()
+	
+	# tree.free()
 	return {}
 	
 ## private methods

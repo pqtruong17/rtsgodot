@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Globals="*uid://crfh201ybffgm"
 Scripts="*uid://cu1avd238aynx"
+TreeMapLayer="*uid://c0gp3g7yrgpvg"
 
 [global_group]
 

@@ -21,6 +21,13 @@ static func execute_state(obj_caller: Node, delta: float) -> void:
 		Scripts.OBJDATA.OBJ_PATH) as PackedVector2Array).size() > 1:
 			Scripts.ACTIONS[__ACT_NAMES.ACTION_MOVE].path_follow(obj_caller, delta)
 	else:
+	# No path to continue movement
+		# var next_state: int = Scripts.DATA_MANAGER.get_data_value(obj_caller, Scripts.OBJDATA.OBJ_NEXT_STATE)
+		# if next_state != Scripts.STATE_LIST.NULL:
+		# 	Scripts.STATE_MANAGER.change_state(obj_caller, next_state)
+		#	Scripts.DATA_MANAGER.set_data_value(obj_caller, Scripts.OBJDATA.OBJ_NEXT_STATE, Scripts.STATE_LIST.NULL)
+		#	return
+			
 		# Go back to idle if no path	
 		# Collect a resource if the worker is in gather state
 		if Scripts.RTS_WORLD.obj_has_action_id(obj_caller, Scripts.ACTION_IDS.ACTION_GATHER):

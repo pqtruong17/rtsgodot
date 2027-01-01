@@ -4,7 +4,8 @@ extends CharacterBody2D
 ## enums
 ## const
 # Aliases
-static var OBJ_PREFAB_DATA: Dictionary = Scripts.DATABASE.DATABASE_RESOURCES[
+# Maybe static?
+var OBJ_PREFAB_DATA: Dictionary = Scripts.DATABASE.DATABASE_RESOURCES[
 	Scripts.PREFAB_LIST.RESOURCE_TREE]
 ## public vars
 var obj_data: Dictionary = {}

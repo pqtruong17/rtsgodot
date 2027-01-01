@@ -9,7 +9,8 @@ extends RefCounted
 const STATE_SCRIPTS: Dictionary[int, Script] = {
 	Scripts.STATE_LIST.IDLE: preload("res://rts_scripts/obj_state/state_idle.gd"),
 	Scripts.STATE_LIST.MOVE: preload("res://rts_scripts/obj_state/state_move.gd"),
-	Scripts.STATE_LIST.GATHER: preload("res://rts_scripts/obj_state/state_gather.gd")
+	Scripts.STATE_LIST.GATHER: preload("res://rts_scripts/obj_state/state_gather.gd"),
+	Scripts.STATE_LIST.STOCK: preload("res://rts_scripts/obj_state/state_stock.gd"),
 }
 ## public vars
 ## private vars

@@ -34,6 +34,15 @@ func move():
 	anim_tree["parameters/idle/blend_position"] = (mposition - position).x
 	anim_tree["parameters/playback"].travel("move")
 	
+func gather():
+	Scripts.DATA_MANAGER.set_data_value(self, Scripts.OBJDATA.OBJ_STATE, Scripts.STATE_LIST.GATHER)
+	var mposition: Vector2 = Scripts.DATA_MANAGER.get_data_value(self, Scripts.OBJDATA.OBJ_NEW_PATH_GOAL)
+	var layer = Scripts.DATABASE.DATABASE_UNITS[Scripts.PREFAB_LIST.UNIT_WOKER][Scripts.OBJDATA.TILEMAPLAYERS]
+	var mouse_cell: Vector2i = Scripts.TILE_MANAGER.get_tile_location(layer, mposition)
+	layer.register_object(mouse_cell, self)
+	anim_tree["parameters/chop/blend_position"] = (mposition - position).x
+	anim_tree["parameters/playback"].travel("chop")
+	
 ## private methods
 func _start_up() -> void:
 	Scripts.ACTION_MANAGER.initialize_action(self)

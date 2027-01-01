@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://567fcq82o24w"]
+
+[ext_resource type="Texture2D" uid="uid://daivryaepib7b" path="res://asset/Gold Mine/GoldMine_Inactive.png" id="1_48ws5"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1854158871]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=463468446]
+texture = ExtResource("1_48ws5")

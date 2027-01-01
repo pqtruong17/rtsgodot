@@ -29,8 +29,7 @@ func _process(delta: float) -> void:
 	update_object_selector()
 	
 ## public methods	
-func get_neighboors(cell_position: Vector2i) -> Array:
-	var radius = 1
+func get_neighboors(cell_position: Vector2i, radius) -> Array:
 	# Check the 9 neighboring tiles1
 	var neighbors: Array[Vector2i] = [cell_position]
 	for dx in range(-radius,radius+1):

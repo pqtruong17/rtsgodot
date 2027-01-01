@@ -1,0 +1,28 @@
+[gd_scene format=4 uid="uid://c0gp3g7yrgpvg"]
+
+[ext_resource type="Texture2D" uid="uid://dkk0n73sr7351" path="res://asset/titleset/Tree.png" id="1_pgow3"]
+[ext_resource type="Script" uid="uid://bwexu7ncy1xtv" path="res://rts_systems/rts_objects/components/map/tree_map_layer.gd" id="2_wt14k"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fcswi"]
+texture = ExtResource("1_pgow3")
+texture_region_size = Vector2i(192, 192)
+0:0/animation_speed = 4.0
+0:0/animation_mode = 1
+0:0/animation_frame_0/duration = 1.0
+0:0/animation_frame_1/duration = 1.0
+0:0/animation_frame_2/duration = 1.0
+0:0/animation_frame_3/duration = 1.0
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 65)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_mlnn2"]
+physics_layer_0/collision_layer = 1
+navigation_layer_0/layers = 1
+sources/0 = SubResource("TileSetAtlasSource_fcswi")
+
+[node name="TreeMapLayer" type="TileMapLayer" unique_id=1135679653]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAABACYAAAAAAAAAAAAEACYAAAAAAAAAAAAFACYAAAAAAAAAAAAJACYAAAAAAAAAAAAJACcAAAAAAAAAAAAJACgAAAAAAAAAAAAKACYAAAAAAAAAAAABAAcAAAAAAAAAAAABABMAAAAAAAAAAAACABwAAAAAAAAAAAADAA0AAAAAAAAAAAADABwAAAAAAAAAAAAEABMAAAAAAAAAAAAEACIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGABcAAAAAAAAAAAAGABgAAAAAAAAAAAAHACAAAAAAAAAAAAAIAAgAAAAAAAAAAAAIABsAAAAAAAAAAAAIACAAAAAAAAAAAAAJAAgAAAAAAAAAAAAJAA8AAAAAAAAAAAAJABAAAAAAAAAAAAAJABYAAAAAAAAAAAAJACIAAAAAAAAAAAAKAAYAAAAAAAAAAAAKABYAAAAAAAAAAAAKABoAAAAAAAAAAAAKACAAAAAAAAAAAAAKACEAAAAAAAAAAAAMAA8AAAAAAAAAAAAMABcAAAAAAAAAAAAMAB8AAAAAAAAAAAANAAoAAAAAAAAAAAAOABIAAAAAAAAAAAAPABkAAAAAAAAAAAAPABsAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAA4AAAAAAAAAAAAQABUAAAAAAAAAAAARAAIAAAAAAAAAAAARABIAAAAAAAAAAAARABMAAAAAAAAAAAASAB8AAAAAAAAAAAATAAwAAAAAAAAAAAAVAAwAAAAAAAAAAAAVABUAAAAAAAAAAAAWAAQAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_mlnn2")
+script = ExtResource("2_wt14k")

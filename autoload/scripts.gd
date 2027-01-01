@@ -10,6 +10,7 @@ const PREFAB_MANAGER = preload("res://rts_scripts/obj_prefab/main_manager.gd")
 const TILE_MANAGER = preload("res://rts_scripts/obj_tilemap/main_manager.gd")
 const RTS_WORLD = preload("res://rts_systems/rts_world/main.gd")
 const DATABASE = preload("res://rts_scripts/obj_prefab/database.gd")
+const SHARE_STATE_FUNCTIONS = preload("res://rts_scripts/obj_state/shared.gd")
 const PREFAB_LIST = preload("res://rts_scripts/obj_prefab/database.gd").PREFAB_LIST
 const PREFAB_INITIALIZER =  preload("res://rts_scripts/obj_prefab/initializer.gd")
 # Aliases
